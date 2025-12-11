@@ -76,8 +76,15 @@
                 <a href="{{ route('records.index') }}"
                    class="p-6 rounded-xl shadow font-medium 
                           card-bg card-hover transition duration-300 text-primary">
-                    📝 Kelola Record Murajaah
+                    📝 Catatan Murajaah
                 </a>
+                {{--CARD 3--}}
+                <a href="{{ route('hafalan.index') }}" 
+                    class="p-6 rounded-xl shadow font-medium 
+                          card-bg card-hover transition duration-300 text-primary">
+                    📝Catatan Hafalan
+</a>
+
             </div>
 
         </div>

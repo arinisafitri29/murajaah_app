@@ -20,50 +20,58 @@ class RecordController extends Controller
         return view('records.create');
     }
 
-    // Simpan data baru
+    // Simpan data murajaah baru
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'tanggal' => 'required|date',
-            'surah' => 'required|string',
-            'ayat_mulai' => 'nullable|integer',
-            'ayat_selesai' => 'nullable|integer',
+            'surah' => 'required|string|max:255',
+            'juz' => 'required|integer|min:1|max:30',
+            'halaman_mulai' => 'nullable|integer|min:1',
+            'halaman_selesai' => 'nullable|integer|min:1|gte:halaman_mulai',
+            'ayat_mulai' => 'nullable|integer|min:1',
+            'ayat_selesai' => 'nullable|integer|min:1|gte:ayat_mulai',
             'status' => 'required|in:selesai,skip',
-            'catatan' => 'nullable|string',
+            'catatan' => 'nullable|string|max:1000',
         ]);
 
-        Record::create($request->all());
+        Record::create($validated);
 
         return redirect()->route('records.index')
             ->with('success', 'Catatan murajaah berhasil ditambahkan!');
     }
 
-    // Form edit
+    // Form edit murajaah
     public function edit($id)
     {
         $record = Record::findOrFail($id);
         return view('records.edit', compact('record'));
     }
 
-    // Update data
+    // Update data murajaah
     public function update(Request $request, $id)
     {
-        $request->validate([
+        $record = Record::findOrFail($id);
+
+        $validated = $request->validate([
             'tanggal' => 'required|date',
-            'surah' => 'required|string',
-            'ayat_mulai' => 'nullable|integer',
-            'ayat_selesai' => 'nullable|integer',
+            'surah' => 'required|string|max:255',
+            'juz' => 'required|integer|min:1|max:30',
+            'halaman_mulai' => 'nullable|integer|min:1',
+            'halaman_selesai' => 'nullable|integer|min:1|gte:halaman_mulai',
+            'ayat_mulai' => 'nullable|integer|min:1',
+            'ayat_selesai' => 'nullable|integer|min:1|gte:ayat_mulai',
             'status' => 'required|in:selesai,skip',
-            'catatan' => 'nullable|string',
+            'catatan' => 'nullable|string|max:1000',
         ]);
 
-        Record::findOrFail($id)->update($request->all());
+        $record->update($validated);
 
         return redirect()->route('records.index')
             ->with('success', 'Catatan murajaah berhasil diperbarui!');
     }
 
-    // Hapus data
+    // Hapus data murajaah
     public function destroy($id)
     {
         Record::findOrFail($id)->delete();
@@ -71,4 +79,7 @@ class RecordController extends Controller
         return redirect()->route('records.index')
             ->with('success', 'Catatan murajaah berhasil dihapus!');
     }
+ 
 }
+
+

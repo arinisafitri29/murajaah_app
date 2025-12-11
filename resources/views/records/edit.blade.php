@@ -25,6 +25,16 @@
         </div>
 
         <div class="mb-3">
+            <label class="form-label">Juz</label>
+            <input type="number" name="juz" class="form-control" value="{{ $record->juz }}" required>
+        </div>
+
+        <div class="mb-3">
+           <label class="form-label">Halaman</label>
+           <input type="text" name="halaman" class="form-control" value="{{ $record->halaman }}">
+        </div>
+
+        <div class="mb-3">
             <label class="form-label">Ayat Mulai</label>
             <input type="number" name="ayat_mulai" class="form-control" value="{{ $record->ayat_mulai }}">
         </div>

@@ -12,6 +12,9 @@ class Record extends Model
     protected $fillable = [
         'tanggal',
         'surah',
+        'juz',
+        'halaman_mulai',     // ← UBAH dari 'halaman'
+        'halaman_selesai',   // ← TAMBAH
         'ayat_mulai',
         'ayat_selesai',
         'status',

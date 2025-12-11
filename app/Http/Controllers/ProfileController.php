@@ -12,6 +12,21 @@ use Illuminate\View\View;
 class ProfileController extends Controller
 {
     /**
+     * Display the user's profile page (halaman cantik).
+     */
+    public function show(Request $request): View
+    {
+        $user = $request->user();
+        
+        return view('profile', [
+            'user' => $user,
+            'totalMurajaah' => 0,           // ← NO ERROR
+            'juzTerhafal' => 0,             // ← NO ERROR
+            'streak' => 0,                  // ← NO ERROR
+        ]);
+    }
+
+    /**
      * Display the user's profile form.
      */
     public function edit(Request $request): View

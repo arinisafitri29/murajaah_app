@@ -86,6 +86,8 @@
         <thead>
             <tr>
                 <th>Tanggal</th>
+                <th>Juz</th>
+                <th>Halaman</th>
                 <th>Surah</th>
                 <th>Ayat</th>
                 <th>Status</th>
@@ -98,8 +100,10 @@
             @forelse($records as $r)
             <tr>
                 <td>{{ $r->tanggal }}</td>
+                <td>{{ $r->juz }}</td>
+                <td>{{ $r->halaman_mulai }} @if($r->halaman_selesai) - {{ $r->halaman_selesai }} @endif</td>
                 <td>{{ $r->surah }}</td>
-                <td>{{ $r->ayat_mulai }} - {{ $r->ayat_selesai }}</td>
+                <td>{{ $r->ayat_mulai }} @if($r->ayat_selesai) - {{ $r->ayat_selesai }} @endif</td>
 
                 <td>
                     @if ($r->status == 'selesai')
@@ -112,8 +116,7 @@
                 <td>{{ $r->catatan }}</td>
 
                 <td>
-                    <a href="{{ route('records.edit', $r->id) }}" 
-                       class="btn btn-edit btn-sm">Edit</a>
+                    <a href="{{ route('records.edit', $r->id) }}" class="btn btn-edit btn-sm">Edit</a>
 
                     <form action="{{ route('records.destroy', $r->id) }}" 
                           method="POST"
@@ -125,10 +128,9 @@
                     </form>
                 </td>
             </tr>
-
             @empty
             <tr>
-                <td colspan="6" class="text-center">Belum ada catatan</td>
+                <td colspan="8" class="text-center">Belum ada catatan</td>
             </tr>
             @endforelse
         </tbody>
