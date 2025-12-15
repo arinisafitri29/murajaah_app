@@ -13,8 +13,8 @@ class Record extends Model
         'tanggal',
         'surah',
         'juz',
-        'halaman_mulai',     // ← UBAH dari 'halaman'
-        'halaman_selesai',   // ← TAMBAH
+        'halaman_mulai',    
+        'halaman_selesai',   
         'ayat_mulai',
         'ayat_selesai',
         'status',
